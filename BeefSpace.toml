@@ -1,0 +1,8 @@
+FileVersion = 1
+
+[Workspace]
+StartupProject = "LemongrassTest"
+
+[Projects]
+Lemongrass = {Path = "."}
+LemongrassTest = {Path = "LemongrassTest"}
