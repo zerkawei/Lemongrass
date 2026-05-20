@@ -2,6 +2,7 @@ using Lemongrass;
 using Lemongrass.Appender;
 using Lemongrass.Pattern;
 using System;
+using System.IO;
 namespace LemongrassTest;
 
 class Program
@@ -11,6 +12,14 @@ class Program
 
 	public static void Main()
 	{
+		let sw = scope StreamWriter();
+		let fileAppender = scope StreamAppender(sw);
+
+		if (sw.Create("latest.log") case .Ok)
+		{
+			LogManager.AddAppender(fileAppender);
+		}
+
 		LogManager.AddAppender(ConsoleAppender.Default);
 
 		Logger.Debug("Test");
